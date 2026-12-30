@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartRoad | Rear-camera road monitoring | NurvaTech</title>
+<meta name="description" content="A rear-camera computer vision proof of concept. One CPU trial shows the limits of real-time processing and what remains unverified.">
+<meta name="theme-color" content="#071f1b">
+<link rel="canonical" href="https://nurvatech.com/work/smartroad/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SmartRoad | Rear-camera road monitoring | NurvaTech">
+<meta property="og:description" content="A rear-camera computer vision proof of concept. One CPU trial shows the limits of real-time processing and what remains unverified.">
+<meta property="og:url" content="https://nurvatech.com/work/smartroad/">
+<link rel="icon" type="image/svg+xml" href="../../mark.svg">
+<link rel="stylesheet" href="../../portfolio.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurvatech.com/#brand","name":"NurvaTech","url":"https://nurvatech.com/","email":"nurvatech@gmail.com"},{"@type":"CreativeWork","name":"SmartRoad","description":"A rear-camera computer vision proof of concept. One CPU trial shows the limits of real-time processing and what remains unverified.","url":"https://nurvatech.com/work/smartroad/","publisher":{"@id":"https://nurvatech.com/#brand"}}]}</script>
+<script defer src="../../portfolio.js"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header id="top" class="wrap mast">
+  <a class="brand" href="../../index.html#top"><img src="../../mark.svg" width="37" height="37" alt="">NurvaTech</a>
+  <nav id="nav" aria-label="Main navigation">
+    <a href="../../index.html#work">Work</a><a href="../../index.html#services">Capabilities</a><a href="../../index.html#profile">Profile</a><a href="../../info/faq/index.html">FAQ</a>
+  </nav>
+  <a class="button dark" href="../../index.html#contact">Let's talk <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+  <button class="toggle" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" type="button" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M2 8H22 M2 16H22" stroke="currentColor" stroke-width="2"/></svg></button>
+</header>
+<main id="main">
+<a class="textlink" href="../../index.html#work">← Selected work</a>
+<p class="kicker">Computer vision · Proof of concept</p>
+<h1>SmartRoad<span>.</span></h1>
+<p class="lead">Could a rear-facing camera help someone find potholes after a trip? I tested whether a detector running on a CPU could keep up with the recorded video.</p>
+<section class="article">
+  <h2>One recorded trip</h2>
+  <div><p>The 36-second clip contained 1,080 frames at 30 frames per second. A YOLO detector processed every frame on the CPU with an input size of 640 and a confidence threshold of 0.25.</p>
+  <p>The pipeline produces annotated video, a dashboard and CSV exports for reviewing the model’s predictions.</p></div>
+</section>
+<section class="article">
+  <h2>The timing constraint</h2>
+  <div><p>At 30 fps, a frame arrives about every 33.3 ms. Mean inference alone took 101 ms in this test. Processing each frame in sequence would leave the review falling further behind the camera.</p>
+  <figure class="timing">
+  <figcaption>Can the model keep up with the camera?</figcaption>
+  <p class="measure"><span>Time available at 30 fps</span><strong>33.3 ms</strong></p>
+  <div class="track"><i style="width:32.97%"></i></div>
+  <p class="measure"><span>Mean CPU inference</span><strong>101 ms</strong></p>
+  <div class="track"><i style="width:100%"></i></div>
+  <p class="note">Per frame, in a single 1,080-frame trial. Inference alone took about three times the available time.</p>
+</figure></div>
+</section>
+<section class="article">
+  <h2>795 predicted boxes</h2>
+  <div><ul><li><strong>622</strong> cracks</li><li><strong>120</strong> manholes</li><li><strong>53</strong> potholes</li></ul>
+  <p>These counts include every predicted box across all frames. A pothole visible for several frames can be counted more than once. Some predictions may also be wrong.</p>
+  <p><strong>Accuracy remains unknown.</strong> Measuring missed detections and false alarms requires comparing the predictions with manually labelled frames.</p></div>
+</section>
+<section class="article">
+  <h2>What I’d build next</h2>
+  <div><p>I’d keep this configuration focused on reviewing recorded trips. First, check the predictions against labelled footage. Then explore linking detections to GPS positions so a reviewer can investigate possible repeats.</p>
+  <p>This proof of concept covers one test configuration. It cannot establish how well the model would work on other roads or hardware.</p></div>
+</section>
+<section class="more">
+<h2>Have a similar question?</h2>
+<div class="actions"><a class="button" href="../../index.html#contact">Prepare a brief <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12"/></svg></a><a class="textlink" href="mailto:nurvatech@gmail.com">Email NurvaTech <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div>
+<div class="related"><a href="../../services/ai-prototypes/index.html">AI and computer vision prototypes</a><a href="../../services/model-evaluation/index.html">AI model evaluation</a><a href="../../services/workflow-automation/index.html">Workflow automation</a><a href="../../services/reporting-dashboards/index.html">Reporting dashboards</a><a href="../../info/faq/index.html">Project FAQ</a></div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="../../index.html#top"><img src="../../mark.svg" width="28" height="28" alt="">NurvaTech</a><span>South Africa · Remote worldwide</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
